@@ -1,0 +1,834 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MoneyMate - Sign Up</title>
+
+    <!-- Bootstrap 5 + Bootstrap Icons + Google Fonts -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        --navy: #071a45;
+        --navy-dark: #04122f;
+        --green: #12c46f;
+        --green-light: #2ee6a6;
+        --green-dark: #0a8f63;
+        --border: #cfdcf5;
+      }
+      html,
+      body {
+        min-height: 100%;
+      }
+      body {
+        font-family: "Segoe UI", system-ui, sans-serif;
+        color: var(--navy);
+        background: linear-gradient(
+          120deg,
+          #04122f 0%,
+          #07304f 40%,
+          #0b6b5a 100%
+        );
+        min-height: 100vh;
+        padding: 24px;
+        position: relative;
+        overflow-x: hidden;
+      }
+      body::before,
+      body::after {
+        content: "";
+        position: fixed;
+        border-radius: 50%;
+        z-index: 0;
+        pointer-events: none;
+      }
+      body::before {
+        width: 650px;
+        height: 650px;
+        left: -220px;
+        bottom: -320px;
+        background: radial-gradient(
+          circle,
+          rgba(18, 196, 111, 0.55),
+          transparent 70%
+        );
+      }
+      body::after {
+        width: 700px;
+        height: 700px;
+        right: -250px;
+        top: -320px;
+        background: radial-gradient(
+          circle,
+          rgba(46, 230, 166, 0.5),
+          transparent 70%
+        );
+      }
+
+      .wrapper {
+        position: relative;
+        z-index: 2;
+        max-width: 1300px;
+        margin: 0 auto;
+      }
+
+      /* ---------- Left panel ---------- */
+      .left-panel {
+        position: relative;
+        min-height: 900px;
+      }
+      .brand-logo {
+        font-size: 4.4rem;
+        color: var(--green-light);
+        line-height: 1;
+        position: relative;
+        display: inline-block;
+      }
+      .brand-logo .coin {
+        position: absolute;
+        right: -14px;
+        bottom: -6px;
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        background: #ffc933;
+        color: #a86a00;
+        font-size: 1rem;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 2px solid #fff3b0;
+      }
+      .brand-name {
+        font-size: 3.4rem;
+        font-weight: 700;
+        color: #fff;
+        line-height: 1;
+      }
+      .brand-name span {
+        color: var(--green-light);
+      }
+      .brand-tag {
+        color: #e8f0ff;
+        font-size: 1.2rem;
+      }
+
+      .smart-note {
+        position: absolute;
+        top: 20px;
+        right: 10px;
+        font-family: "Caveat", cursive;
+        font-size: 2.1rem;
+        font-weight: 700;
+        color: #fff;
+        transform: rotate(-12deg);
+        line-height: 1.05;
+        text-align: left;
+      }
+
+      .headline {
+        font-size: 3rem;
+        font-weight: 800;
+        color: #fff;
+        margin-top: 40px;
+        margin-bottom: 0;
+      }
+      .headline span {
+        color: var(--green-light);
+      }
+      .sub-headline {
+        font-size: 2.1rem;
+        font-weight: 600;
+        color: #fff;
+        line-height: 1.2;
+        margin: 14px 0 34px;
+      }
+
+      .feat {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        margin-bottom: 14px;
+        color: #fff;
+      }
+      .feat .ic {
+        width: 74px;
+        height: 74px;
+        border-radius: 50%;
+        background: rgba(18, 160, 110, 0.9);
+        border: 2px solid rgba(46, 230, 166, 0.5);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #fff;
+        font-size: 2rem;
+        flex-shrink: 0;
+      }
+      .feat strong {
+        display: block;
+        font-size: 1.2rem;
+        font-weight: 600;
+      }
+      .feat small {
+        font-size: 1rem;
+        color: #e8f0ff;
+      }
+
+      .art {
+        position: absolute;
+        left: 330px;
+        top: 180px;
+        width: 520px;
+        height: 700px;
+        pointer-events: none;
+      }
+      .art .girl {
+        position: absolute;
+        right: 0;
+        top: 80px;
+        font-size: 22rem;
+        color: #0f9d6e;
+        line-height: 1;
+        filter: drop-shadow(0 12px 20px rgba(0, 0, 0, 0.35));
+      }
+      .art .phone {
+        position: absolute;
+        left: 20px;
+        top: 190px;
+        width: 110px;
+        height: 200px;
+        border-radius: 18px;
+        background: linear-gradient(160deg, #0a2a72, #0b3d9a);
+        border: 4px solid #0a1230;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        color: #fff;
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
+        font-size: 0.7rem;
+      }
+      .art .phone i {
+        color: var(--green-light);
+        font-size: 2.2rem;
+      }
+      .art .piggy {
+        position: absolute;
+        left: 20px;
+        bottom: 60px;
+        font-size: 7rem;
+        color: #ff9fbc;
+      }
+      .art .coins {
+        position: absolute;
+        left: 190px;
+        bottom: 60px;
+        font-size: 5rem;
+        color: #ffc933;
+      }
+      .art .plant {
+        position: absolute;
+        right: 0;
+        bottom: 70px;
+        font-size: 6rem;
+        color: #1fa85a;
+      }
+      .art .platform {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: linear-gradient(180deg, #5b9be0, #2f6fc0);
+      }
+      .sparkle {
+        position: absolute;
+        top: 160px;
+        right: -20px;
+        color: #ffe94d;
+        font-size: 2rem;
+        transform: rotate(20deg);
+      }
+
+      /* ---------- Right panel ---------- */
+      .top-link {
+        text-align: right;
+        margin-bottom: 8px;
+        font-size: 0.95rem;
+      }
+      .btn-top-signin {
+        border: 2px solid var(--navy);
+        color: var(--navy);
+        border-radius: 30px;
+        padding: 6px 20px;
+        font-weight: 600;
+        background: transparent;
+        margin-left: 12px;
+        text-decoration: none;
+        display: inline-block;
+      }
+      .btn-top-signin:hover {
+        background: var(--navy);
+        color: #fff;
+      }
+
+      .signup-card {
+        background: #fbfdff;
+        border-radius: 36px;
+        padding: 24px 46px 28px;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+      }
+      .card-logo {
+        font-size: 3.2rem;
+        color: #1fbf75;
+        position: relative;
+        display: inline-block;
+        line-height: 1;
+      }
+      .card-logo .coin {
+        position: absolute;
+        right: -14px;
+        bottom: -4px;
+        width: 26px;
+        height: 26px;
+        border-radius: 50%;
+        background: #ffc933;
+        color: #a86a00;
+        font-size: 0.75rem;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .signup-title {
+        font-weight: 800;
+        font-size: 2.1rem;
+        margin: 6px 0 0;
+        color: var(--navy-dark);
+      }
+      .signup-sub {
+        margin-bottom: 18px;
+      }
+
+      .field {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        border: 1.5px solid var(--border);
+        border-radius: 30px;
+        padding: 0 22px;
+        height: 56px;
+        background: #fff;
+        margin-bottom: 10px;
+        transition:
+          border-color 0.2s,
+          box-shadow 0.2s;
+      }
+      .field:focus-within {
+        border-color: var(--green);
+        box-shadow: 0 0 0 4px rgba(18, 196, 111, 0.15);
+      }
+      .field > i {
+        font-size: 1.5rem;
+        color: var(--navy-dark);
+        width: 28px;
+        text-align: center;
+      }
+      .field input {
+        border: 0;
+        outline: 0;
+        flex: 1;
+        font-size: 1.1rem;
+        background: transparent;
+        color: var(--navy);
+      }
+      .field input::placeholder {
+        color: #5a6788;
+      }
+      .field .toggle-pw {
+        cursor: pointer;
+        background: none;
+        border: 0;
+        padding: 0;
+        color: var(--navy-dark);
+      }
+
+      .cat-label {
+        font-weight: 600;
+        font-size: 1.05rem;
+        margin: 12px 0 8px;
+      }
+      .cat-group {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      .cat-btn {
+        border: 1.5px solid var(--border);
+        background: #fff;
+        color: var(--navy-dark);
+        border-radius: 30px;
+        padding: 10px 22px;
+        font-weight: 500;
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        cursor: pointer;
+        transition: all 0.2s;
+      }
+      .cat-btn i {
+        font-size: 1.2rem;
+      }
+      .cat-btn:hover {
+        background: #eef5ff;
+      }
+      .cat-btn.active {
+        background: linear-gradient(90deg, #12c46f, #0a8f63);
+        color: #fff;
+        border-color: transparent;
+        font-weight: 600;
+      }
+
+      .form-check-input {
+        width: 1.4em;
+        height: 1.4em;
+        border-radius: 6px;
+        margin-top: 0;
+      }
+      .form-check-input:checked {
+        background-color: var(--green);
+        border-color: var(--green);
+      }
+      .terms a {
+        color: var(--green-dark);
+        text-decoration: none;
+        font-weight: 500;
+      }
+      .terms a:hover {
+        text-decoration: underline;
+      }
+
+      .btn-signup {
+        width: 100%;
+        height: 58px;
+        border: 0;
+        border-radius: 40px;
+        color: #fff;
+        font-size: 1.35rem;
+        font-weight: 600;
+        background: linear-gradient(90deg, #12c46f, #0a8f63);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        box-shadow: 0 8px 18px rgba(18, 196, 111, 0.35);
+        transition:
+          transform 0.15s,
+          box-shadow 0.15s;
+      }
+      .btn-signup:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 12px 22px rgba(18, 196, 111, 0.45);
+        color: #fff;
+      }
+
+      .or-line {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        margin: 16px 0 12px;
+        font-weight: 500;
+      }
+      .or-line::before,
+      .or-line::after {
+        content: "";
+        flex: 1;
+        height: 1px;
+        background: var(--border);
+      }
+
+      .btn-social {
+        flex: 1;
+        border: 1.5px solid var(--border);
+        background: #fff;
+        border-radius: 20px;
+        padding: 10px 6px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 2px;
+        font-size: 1rem;
+        font-weight: 500;
+        color: var(--navy-dark);
+        transition: background 0.2s;
+      }
+      .btn-social:hover {
+        background: #f1f6ff;
+      }
+      .btn-social i {
+        font-size: 1.8rem;
+        line-height: 1;
+      }
+      .bi-google {
+        background: conic-gradient(
+          from -45deg,
+          #ea4335 0 25%,
+          #4285f4 25% 50%,
+          #34a853 50% 75%,
+          #fbbc05 75% 100%
+        );
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+      .bi-facebook {
+        color: #1877f2;
+      }
+      .btn-social.fb {
+        color: #1456d9;
+      }
+
+      .bottom-link {
+        text-align: center;
+        margin-top: 14px;
+        font-weight: 500;
+      }
+      .bottom-link a {
+        color: var(--green-dark);
+        font-weight: 600;
+        text-decoration: none;
+        margin-left: 8px;
+      }
+      .bottom-link a:hover {
+        text-decoration: underline;
+      }
+
+      .is-invalid-field {
+        border-color: #f04452 !important;
+      }
+      .error-msg {
+        color: #f04452;
+        font-size: 0.85rem;
+        margin: -4px 0 8px 18px;
+        display: none;
+      }
+
+      @media (max-width: 991px) {
+        body {
+          padding: 14px;
+        }
+        .left-panel {
+          display: none;
+        }
+        .signup-card {
+          padding: 22px 22px;
+          border-radius: 28px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrapper">
+      <div class="row g-4">
+        <!-- LEFT PANEL -->
+        <div class="col-lg-6 left-panel">
+          <div class="d-flex align-items-center gap-3 mt-3">
+            <span class="brand-logo"
+              ><i class="bi bi-graph-up-arrow"></i
+              ><span class="coin">₹</span></span
+            >
+            <div>
+              <div class="brand-name">Money<span>Mate</span></div>
+              <div class="brand-tag">Track Smart, Save More.</div>
+            </div>
+          </div>
+
+          <div class="smart-note d-none d-xl-block">
+            Smart Choice<br />for a Better<br />Tomorrow
+          </div>
+
+          <h1 class="headline">Join <span>MoneyMate</span></h1>
+          <p class="sub-headline">
+            Start Your Smart<br />Financial Journey Today!
+          </p>
+
+          <div class="feat">
+            <div class="ic"><i class="bi bi-shield-check"></i></div>
+            <div>
+              <strong>Secure &amp; Private</strong
+              ><small>Your data is always safe</small>
+            </div>
+          </div>
+          <div class="feat">
+            <div class="ic"><i class="bi bi-bar-chart-line-fill"></i></div>
+            <div>
+              <strong>Track Expenses</strong
+              ><small>Stay on top of your spending</small>
+            </div>
+          </div>
+          <div class="feat">
+            <div class="ic"><i class="bi bi-piggy-bank-fill"></i></div>
+            <div>
+              <strong>Save More</strong><small>Reach your goals faster</small>
+            </div>
+          </div>
+          <div class="feat">
+            <div class="ic"><i class="bi bi-bullseye"></i></div>
+            <div>
+              <strong>Achieve Goals</strong
+              ><small>Plan and achieve your dreams</small>
+            </div>
+          </div>
+
+          <!-- Illustration (icon-based approximation) -->
+          <div class="art d-none d-xl-block">
+            <i class="bi bi-stars sparkle"></i>
+            <i class="bi bi-person-circle girl"></i>
+            <div class="phone">
+              <i class="bi bi-graph-up-arrow"></i><strong>MoneyMate</strong>
+            </div>
+            <div class="platform"></div>
+            <i class="bi bi-piggy-bank-fill piggy"></i>
+            <i class="bi bi-coin coins"></i>
+            <i class="bi bi-flower1 plant"></i>
+          </div>
+        </div>
+
+        <!-- RIGHT PANEL -->
+        <div class="col-lg-6">
+          <div class="top-link">
+            Already have an account?
+            <a href="#" class="btn-top-signin"
+              >Sign In <i class="bi bi-arrow-right"></i
+            ></a>
+          </div>
+
+          <div class="signup-card">
+            <div class="text-center">
+              <span class="card-logo"
+                ><i class="bi bi-graph-up-arrow"></i
+                ><span class="coin">₹</span></span
+              >
+              <h2 class="signup-title">Create Your Account</h2>
+              <p class="signup-sub">It's quick and easy. Get started now!</p>
+            </div>
+
+            <form id="signupForm" novalidate>
+              <label class="field" id="fName">
+                <i class="bi bi-person-fill"></i>
+                <input
+                  type="text"
+                  id="fullname"
+                  placeholder="Full Name"
+                  autocomplete="name"
+                  required
+                />
+              </label>
+
+              <label class="field" id="fEmail">
+                <i class="bi bi-envelope-fill"></i>
+                <input
+                  type="email"
+                  id="email"
+                  placeholder="Email Address"
+                  autocomplete="email"
+                  required
+                />
+              </label>
+
+              <label class="field" id="fMobile">
+                <i class="bi bi-telephone-fill"></i>
+                <input
+                  type="tel"
+                  id="mobile"
+                  placeholder="Mobile Number"
+                  autocomplete="tel"
+                  required
+                />
+              </label>
+
+              <label class="field" id="fPw">
+                <i class="bi bi-lock-fill"></i>
+                <input
+                  type="password"
+                  id="pw"
+                  placeholder="Create Password"
+                  autocomplete="new-password"
+                  required
+                />
+                <button
+                  type="button"
+                  class="toggle-pw"
+                  data-target="pw"
+                  aria-label="Show or hide password"
+                >
+                  <i class="bi bi-eye-slash" style="font-size: 1.5rem"></i>
+                </button>
+              </label>
+
+              <label class="field" id="fCpw">
+                <i class="bi bi-lock-fill"></i>
+                <input
+                  type="password"
+                  id="cpw"
+                  placeholder="Confirm Password"
+                  autocomplete="new-password"
+                  required
+                />
+                <button
+                  type="button"
+                  class="toggle-pw"
+                  data-target="cpw"
+                  aria-label="Show or hide password"
+                >
+                  <i class="bi bi-eye-slash" style="font-size: 1.5rem"></i>
+                </button>
+              </label>
+              <div class="error-msg" id="pwError">Passwords do not match.</div>
+
+              <div class="cat-label">Select Your Category</div>
+              <div class="cat-group" id="catGroup">
+                <button
+                  type="button"
+                  class="cat-btn active"
+                  data-value="Student"
+                >
+                  <i class="bi bi-person-fill"></i> Student
+                </button>
+                <button
+                  type="button"
+                  class="cat-btn"
+                  data-value="Working Professional"
+                >
+                  <i class="bi bi-briefcase-fill"></i> Working Professional
+                </button>
+                <button type="button" class="cat-btn" data-value="Other">
+                  <i class="bi bi-three-dots"></i> Other
+                </button>
+              </div>
+
+              <div
+                class="form-check d-flex align-items-center gap-2 ps-0 my-3 terms"
+              >
+                <input
+                  class="form-check-input m-0"
+                  type="checkbox"
+                  id="agree"
+                  checked
+                />
+                <label class="form-check-label" for="agree">
+                  I agree to the <a href="#">Terms &amp; Conditions</a> and
+                  <a href="#">Privacy Policy</a>
+                </label>
+              </div>
+
+              <button type="submit" class="btn btn-signup">
+                <i class="bi bi-person-plus-fill"></i> Sign Up
+                <i class="bi bi-arrow-right"></i>
+              </button>
+            </form>
+
+            <div class="or-line"><span>or continue with</span></div>
+
+            <div class="d-flex gap-3">
+              <button class="btn-social" type="button">
+                <i class="bi bi-google"></i> Continue with Google
+              </button>
+              <button class="btn-social fb" type="button">
+                <i class="bi bi-facebook"></i> Continue with Facebook
+              </button>
+            </div>
+
+            <div class="bottom-link">
+              Already have an account? <a href="#">Sign In</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      // Show / hide password toggles
+      document.querySelectorAll(".toggle-pw").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const input = document.getElementById(btn.dataset.target);
+          const icon = btn.querySelector("i");
+          const show = input.type === "password";
+          input.type = show ? "text" : "password";
+          icon.className = show ? "bi bi-eye" : "bi bi-eye-slash";
+        });
+      });
+
+      // Category selection
+      let category = "Student";
+      document.querySelectorAll(".cat-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document
+            .querySelectorAll(".cat-btn")
+            .forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          category = btn.dataset.value;
+        });
+      });
+
+      // Demo form validation
+      document.getElementById("signupForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const ids = ["fullname", "email", "mobile", "pw", "cpw"];
+        let valid = true;
+
+        ids.forEach((id) => {
+          const input = document.getElementById(id);
+          const wrap = input.closest(".field");
+          if (!input.value.trim()) {
+            wrap.classList.add("is-invalid-field");
+            valid = false;
+          } else {
+            wrap.classList.remove("is-invalid-field");
+          }
+        });
+
+        const pw = document.getElementById("pw").value;
+        const cpw = document.getElementById("cpw").value;
+        const err = document.getElementById("pwError");
+        if (pw && cpw && pw !== cpw) {
+          err.style.display = "block";
+          document.getElementById("fCpw").classList.add("is-invalid-field");
+          valid = false;
+        } else {
+          err.style.display = "none";
+        }
+
+        if (!document.getElementById("agree").checked) {
+          alert("Please agree to the Terms & Conditions and Privacy Policy.");
+          valid = false;
+        }
+
+        if (valid) {
+          alert(
+            "Account created successfully (demo)!\nName: " +
+              document.getElementById("fullname").value +
+              "\nCategory: " +
+              category,
+          );
+        }
+      });
+    </script>
+  </body>
+</html>
