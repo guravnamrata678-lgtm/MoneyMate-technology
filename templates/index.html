@@ -1,0 +1,717 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MoneyMate - Smart Expense Dashboard</title>
+
+    <!-- Bootstrap 5 + Bootstrap Icons -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        --navy: #0a1f55;
+        --navy-dark: #071540;
+        --blue: #1456d9;
+        --green: #12b76a;
+        --orange: #ff9f1c;
+        --purple: #8a3ffc;
+        --red: #f04452;
+        --bg: #eaf0fb;
+      }
+      body {
+        background: var(--bg);
+        font-family: "Segoe UI", system-ui, sans-serif;
+      }
+
+      /* Sidebar */
+      .sidebar {
+        width: 260px;
+        min-height: 100vh;
+        position: fixed;
+        top: 0;
+        left: 0;
+        background: linear-gradient(180deg, var(--navy-dark), var(--navy));
+        color: #fff;
+        padding: 20px 12px;
+        display: flex;
+        flex-direction: column;
+        z-index: 100;
+      }
+      .brand {
+        text-align: center;
+        margin-bottom: 24px;
+      }
+      .brand .logo {
+        font-size: 2.6rem;
+        color: #2ee6a6;
+        line-height: 1;
+      }
+      .brand h3 {
+        font-weight: 700;
+        margin: 0;
+      }
+      .brand h3 span {
+        color: #2ee6a6;
+      }
+      .brand small {
+        color: #dbe4ff;
+      }
+      .sidebar .nav-link {
+        color: #fff;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 11px 14px;
+        border-radius: 14px;
+        margin-bottom: 4px;
+        font-size: 0.95rem;
+      }
+      .sidebar .nav-link i {
+        font-size: 1.3rem;
+        width: 30px;
+        text-align: center;
+      }
+      .sidebar .nav-link.active {
+        background: #1456d9;
+        border-left: 4px solid #2ee6a6;
+        font-weight: 600;
+      }
+      .sidebar .nav-link:hover:not(.active) {
+        background: rgba(255, 255, 255, 0.08);
+      }
+      .ic-green {
+        color: #fff;
+        background: var(--green);
+        border-radius: 50%;
+        width: 30px;
+        height: 30px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .ic-red {
+        color: #fff;
+        background: var(--red);
+        border-radius: 50%;
+        width: 30px;
+        height: 30px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .side-promo {
+        margin-top: auto;
+        border: 1px solid rgba(46, 230, 166, 0.5);
+        border-radius: 18px;
+        padding: 22px 12px;
+        text-align: center;
+        font-weight: 700;
+        font-size: 1.15rem;
+        background: linear-gradient(160deg, #0b3a6e, #0a6b5c);
+      }
+      .side-promo i {
+        font-size: 2.2rem;
+        color: #2ee6a6;
+        display: block;
+      }
+
+      /* Main */
+      .main {
+        margin-left: 260px;
+        padding: 20px 30px;
+      }
+      .searchbox {
+        max-width: 540px;
+        border-radius: 40px;
+        overflow: hidden;
+        border: 1px solid #cfd9ee;
+        background: #fff;
+      }
+      .searchbox .form-control,
+      .searchbox .input-group-text {
+        border: 0;
+        background: transparent;
+        box-shadow: none;
+      }
+      .avatar {
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        object-fit: cover;
+        background: #ddd;
+      }
+      .notif {
+        position: relative;
+        background: #fff;
+        width: 46px;
+        height: 46px;
+        border-radius: 50%;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--blue);
+        font-size: 1.3rem;
+      }
+      .notif .badge {
+        position: absolute;
+        top: 2px;
+        right: 0;
+        font-size: 0.65rem;
+      }
+
+      /* Hero */
+      .hero {
+        border-radius: 22px;
+        color: #fff;
+        padding: 36px 40px;
+        position: relative;
+        overflow: hidden;
+        background: linear-gradient(
+          100deg,
+          #0a2a72 0%,
+          #0c3a9b 45%,
+          #0ea75c 100%
+        );
+        min-height: 220px;
+      }
+      .hero h1 {
+        font-weight: 800;
+      }
+      .hero .btn-light {
+        border-radius: 12px;
+        font-weight: 600;
+        padding: 10px 20px;
+      }
+      .hero-art {
+        position: absolute;
+        right: 40px;
+        bottom: 10px;
+        display: flex;
+        align-items: flex-end;
+        gap: 24px;
+      }
+      .hero-art .wallet {
+        font-size: 7rem;
+        color: #2f6df0;
+        filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.35));
+      }
+      .hero-art .coins {
+        font-size: 3.5rem;
+        color: #ffc933;
+      }
+      .hero-art .chart {
+        font-size: 6.5rem;
+        color: #4cf19a;
+      }
+
+      /* Stat cards */
+      .stat-card {
+        background: #fff;
+        border-radius: 18px;
+        padding: 18px;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        box-shadow: 0 4px 14px rgba(20, 60, 140, 0.08);
+        height: 100%;
+      }
+      .stat-icon {
+        width: 68px;
+        height: 68px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.9rem;
+        flex-shrink: 0;
+      }
+      .stat-card h4 {
+        font-weight: 700;
+        margin: 0;
+      }
+      .stat-card .pct {
+        font-size: 0.85rem;
+        font-weight: 600;
+        margin-left: 10px;
+      }
+
+      /* Panels */
+      .panel {
+        background: #fff;
+        border-radius: 18px;
+        padding: 20px;
+        box-shadow: 0 4px 14px rgba(20, 60, 140, 0.08);
+        height: 100%;
+      }
+      .panel h5 {
+        font-weight: 700;
+      }
+      .donut {
+        width: 160px;
+        height: 160px;
+        border-radius: 50%;
+        position: relative;
+        flex-shrink: 0;
+        background: conic-gradient(
+          var(--orange) 0 37%,
+          #1e7bf0 37% 56%,
+          var(--purple) 56% 81%,
+          var(--green) 81% 100%
+        );
+      }
+      .donut::after {
+        content: "";
+        position: absolute;
+        inset: 28px;
+        background: #fff;
+        border-radius: 50%;
+      }
+      .donut-center {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        z-index: 2;
+        line-height: 1.1;
+      }
+      .donut-center strong {
+        font-size: 1.25rem;
+      }
+      .donut-center small {
+        font-size: 0.65rem;
+      }
+      .dot {
+        display: inline-block;
+        width: 14px;
+        height: 14px;
+        border-radius: 50%;
+        margin-right: 12px;
+      }
+      .legend-row {
+        display: flex;
+        justify-content: space-between;
+        min-width: 240px;
+        margin-bottom: 8px;
+      }
+
+      .progress {
+        height: 26px;
+        border-radius: 20px;
+        background: #e6ebf3;
+      }
+      .progress-bar {
+        background: var(--green);
+        border-radius: 20px;
+      }
+      .btn-setbudget {
+        background: #0a8f63;
+        color: #fff;
+        border-radius: 12px;
+        font-weight: 600;
+      }
+      .btn-setbudget:hover {
+        background: #087a55;
+        color: #fff;
+      }
+
+      .txn {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 10px 0;
+        border-bottom: 1px solid #edf0f6;
+      }
+      .txn:last-child {
+        border-bottom: 0;
+      }
+      .txn-icon {
+        width: 46px;
+        height: 46px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.3rem;
+      }
+      .txn .meta {
+        flex-grow: 1;
+        line-height: 1.2;
+      }
+      .txn .meta small {
+        color: #6c7a93;
+      }
+
+      .promo {
+        border-radius: 18px;
+        overflow: hidden;
+        height: 100%;
+        min-height: 200px;
+        background: linear-gradient(100deg, #cfe3fb, #e4f1ff 60%, #c6f1d8);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 20px 30px;
+        box-shadow: 0 4px 14px rgba(20, 60, 140, 0.08);
+      }
+      .promo .art {
+        font-size: 7rem;
+        color: #f78fb3;
+      }
+      .promo h3 {
+        font-weight: 800;
+        color: var(--navy);
+      }
+      .btn-navy {
+        background: var(--navy-dark);
+        color: #fff;
+        border-radius: 10px;
+        font-weight: 600;
+      }
+      .btn-navy:hover {
+        background: #000d2e;
+        color: #fff;
+      }
+
+      @media (max-width: 991px) {
+        .sidebar {
+          position: static;
+          width: 100%;
+          min-height: auto;
+        }
+        .main {
+          margin-left: 0;
+          padding: 16px;
+        }
+        .hero-art {
+          display: none;
+        }
+        .side-promo {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="logo"><i class="bi bi-bar-chart-fill"></i></div>
+        <h3>Money<span>Mate</span></h3>
+        <small>Track Smart, Save More.</small>
+      </div>
+
+      <nav class="nav flex-column">
+        <a class="nav-link active" href="#"
+          ><i class="bi bi-house-door-fill"></i> Dashboard</a
+        >
+        <a class="nav-link" href="#"
+          ><span class="ic-green"
+            ><i class="bi bi-plus-lg" style="font-size: 1rem"></i
+          ></span>
+          Add Income</a
+        >
+        <a class="nav-link" href="#"
+          ><span class="ic-red"
+            ><i class="bi bi-dash-lg" style="font-size: 1rem"></i
+          ></span>
+          Add Expense</a
+        >
+        <a class="nav-link" href="#"
+          ><i class="bi bi-bullseye"></i> Monthly Budget</a
+        >
+        <a class="nav-link" href="#"
+          ><i class="bi bi-piggy-bank-fill"></i> Savings Tracker</a
+        >
+        <a class="nav-link" href="#"
+          ><i class="bi bi-bar-chart-line-fill"></i> Reports &amp; Analytics</a
+        >
+        <a class="nav-link" href="#"
+          ><i class="bi bi-clock-history"></i> Transaction History</a
+        >
+        <a class="nav-link" href="#"><i class="bi bi-person"></i> My Profile</a>
+        <a class="nav-link" href="#"><i class="bi bi-gear"></i> Settings</a>
+        <a class="nav-link" href="#"
+          ><i class="bi bi-box-arrow-right"></i> Logout</a
+        >
+      </nav>
+
+      <div class="side-promo">
+        <i class="bi bi-graph-up-arrow"></i>
+        Dream Big...<br />Save Smart!
+      </div>
+    </aside>
+
+    <!-- Main content -->
+    <main class="main">
+      <!-- Top bar -->
+      <div
+        class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2"
+      >
+        <div class="input-group searchbox">
+          <span class="input-group-text ps-3"
+            ><i class="bi bi-search text-primary"></i
+          ></span>
+          <input
+            type="text"
+            class="form-control py-2"
+            placeholder="Search transactions..."
+          />
+        </div>
+        <div class="d-flex align-items-center gap-3">
+          <span class="notif"
+            ><i class="bi bi-bell"></i
+            ><span class="badge rounded-pill bg-danger">2</span></span
+          >
+          <div class="dropdown">
+            <a
+              class="d-flex align-items-center gap-2 text-decoration-none text-dark fw-semibold dropdown-toggle"
+              href="#"
+              data-bs-toggle="dropdown"
+            >
+              <img
+                class="avatar"
+                src="https://i.pravatar.cc/100?img=47"
+                alt="Akshu"
+              />
+              Akshu
+            </a>
+            <ul class="dropdown-menu dropdown-menu-end">
+              <li><a class="dropdown-item" href="#">My Profile</a></li>
+              <li><a class="dropdown-item" href="#">Settings</a></li>
+              <li><a class="dropdown-item" href="#">Logout</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hero -->
+      <section class="hero mb-4">
+        <h1>Welcome Back, Akshu! 👋</h1>
+        <p class="fs-5 mb-4" style="max-width: 420px">
+          Track your expenses, manage your budget and achieve your financial
+          goals.
+        </p>
+        <a href="#" class="btn btn-light"
+          >View Reports <i class="bi bi-arrow-right ms-1"></i
+        ></a>
+        <div class="hero-art">
+          <i class="coins bi bi-coin"></i>
+          <i class="wallet bi bi-wallet2"></i>
+          <i class="chart bi bi-graph-up-arrow"></i>
+        </div>
+      </section>
+
+      <!-- Stat cards -->
+      <div class="row g-3 mb-4">
+        <div class="col-sm-6 col-xl-3">
+          <div class="stat-card">
+            <div class="stat-icon" style="background: #d6e6fb; color: #1456d9">
+              <i class="bi bi-wallet2"></i>
+            </div>
+            <div>
+              <div class="fw-semibold">Total Balance</div>
+              <h4>₹7,000 <span class="pct text-primary">↑ 12%</span></h4>
+            </div>
+          </div>
+        </div>
+        <div class="col-sm-6 col-xl-3">
+          <div class="stat-card">
+            <div class="stat-icon" style="background: #d4f3e2; color: #12b76a">
+              <i class="bi bi-arrow-down-circle-fill"></i>
+            </div>
+            <div>
+              <div class="fw-semibold">Total Income</div>
+              <h4>₹15,000 <span class="pct text-success">↑ 8%</span></h4>
+            </div>
+          </div>
+        </div>
+        <div class="col-sm-6 col-xl-3">
+          <div class="stat-card">
+            <div class="stat-icon" style="background: #fde0e3; color: #f04452">
+              <i class="bi bi-dash-circle-fill"></i>
+            </div>
+            <div>
+              <div class="fw-semibold">Total Expenses</div>
+              <h4>₹8,000 <span class="pct text-danger">↑ 5%</span></h4>
+            </div>
+          </div>
+        </div>
+        <div class="col-sm-6 col-xl-3">
+          <div class="stat-card">
+            <div class="stat-icon" style="background: #e8dcfb; color: #8a3ffc">
+              <i class="bi bi-piggy-bank-fill"></i>
+            </div>
+            <div>
+              <div class="fw-semibold">Savings</div>
+              <h4>
+                ₹7,000 <span class="pct" style="color: #8a3ffc">↑ 15%</span>
+              </h4>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Expense overview + Budget -->
+      <div class="row g-3 mb-4">
+        <div class="col-lg-6">
+          <div class="panel">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <h5 class="m-0">
+                <i class="bi bi-calendar3 text-primary me-2"></i>Expense
+                Overview
+              </h5>
+              <select
+                class="form-select form-select-sm w-auto border-0 fw-semibold"
+              >
+                <option>This Month</option>
+                <option>Last Month</option>
+                <option>This Year</option>
+              </select>
+            </div>
+            <div
+              class="d-flex align-items-center gap-4 flex-wrap justify-content-center"
+            >
+              <div class="donut">
+                <div class="donut-center">
+                  <strong>₹8,000</strong><small>Total Expenses</small>
+                </div>
+              </div>
+              <div>
+                <div class="legend-row">
+                  <span
+                    ><span class="dot" style="background: var(--orange)"></span
+                    >Food</span
+                  ><span>₹3,000 (37%)</span>
+                </div>
+                <div class="legend-row">
+                  <span
+                    ><span class="dot" style="background: #1e7bf0"></span
+                    >Travel</span
+                  ><span>₹1,500 (19%)</span>
+                </div>
+                <div class="legend-row">
+                  <span
+                    ><span class="dot" style="background: var(--purple)"></span
+                    >Shopping</span
+                  ><span>₹2,000 (25%)</span>
+                </div>
+                <div class="legend-row">
+                  <span
+                    ><span class="dot" style="background: var(--green)"></span
+                    >Others</span
+                  ><span>₹1,500 (19%)</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-6">
+          <div class="panel">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <h5 class="m-0">
+                <i class="bi bi-bullseye text-danger me-2"></i>Monthly Budget
+              </h5>
+              <button class="btn btn-setbudget btn-sm px-3 py-2">
+                Set Budget <i class="bi bi-pencil ms-1"></i>
+              </button>
+            </div>
+            <p class="text-muted">
+              Set your monthly budget and track your progress
+            </p>
+            <div class="d-flex align-items-center gap-3 mt-4">
+              <div class="progress flex-grow-1">
+                <div
+                  class="progress-bar"
+                  role="progressbar"
+                  style="width: 67%"
+                  aria-valuenow="67"
+                  aria-valuemin="0"
+                  aria-valuemax="100"
+                ></div>
+              </div>
+              <span class="fw-semibold text-nowrap">₹8,000 / ₹12,000</span>
+              <span
+                class="badge fs-6 px-3 py-2"
+                style="background: #d4f3e2; color: #0a8f63"
+                >67%</span
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recent transactions + Promo -->
+      <div class="row g-3">
+        <div class="col-lg-6">
+          <div class="panel">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <h5 class="m-0">Recent Transactions</h5>
+              <a href="#" class="text-decoration-none fw-semibold text-primary"
+                >View All <i class="bi bi-arrow-right"></i
+              ></a>
+            </div>
+
+            <div class="txn">
+              <div class="txn-icon" style="background: #ffe9cc; color: #ff9f1c">
+                <i class="bi bi-cup-hot-fill"></i>
+              </div>
+              <div class="meta">
+                <div class="fw-semibold">Food</div>
+                <small>Today, 9:30 AM</small>
+              </div>
+              <div class="fw-bold text-danger">- ₹300</div>
+            </div>
+            <div class="txn">
+              <div class="txn-icon" style="background: #d6e6fb; color: #1456d9">
+                <i class="bi bi-briefcase-fill"></i>
+              </div>
+              <div class="meta">
+                <div class="fw-semibold">Salary</div>
+                <small>Yesterday, 6:00 PM</small>
+              </div>
+              <div class="fw-bold text-success">+ ₹15,000</div>
+            </div>
+            <div class="txn">
+              <div class="txn-icon" style="background: #dfe7fb; color: #1456d9">
+                <i class="bi bi-cart-fill"></i>
+              </div>
+              <div class="meta">
+                <div class="fw-semibold">Shopping</div>
+                <small>Dec 16, 2025</small>
+              </div>
+              <div class="fw-bold text-danger">- ₹2,000</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-6">
+          <div class="promo">
+            <div class="art"><i class="bi bi-person-hearts"></i></div>
+            <div>
+              <h3>Save Today...<br />Secure Tomorrow!</h3>
+              <p class="text-secondary mb-3">
+                Small steps towards<br />a big financial future.
+              </p>
+              <a href="#" class="btn btn-navy px-4"
+                >Track Your Goals <i class="bi bi-arrow-right ms-1"></i
+              ></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>
