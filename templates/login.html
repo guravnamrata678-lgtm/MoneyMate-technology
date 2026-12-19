@@ -1,0 +1,706 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MoneyMate - Login</title>
+
+    <!-- Bootstrap 5 + Bootstrap Icons -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        --navy: #071a45;
+        --navy-dark: #04122f;
+        --green: #12c46f;
+        --green-light: #7dff6a;
+        --green-dark: #0a8f63;
+        --blue: #1e7bf0;
+        --border: #cfdcf5;
+      }
+      html,
+      body {
+        height: 100%;
+      }
+      body {
+        font-family: "Segoe UI", system-ui, sans-serif;
+        color: var(--navy);
+        background: linear-gradient(
+          120deg,
+          #04122f 0%,
+          #07304f 40%,
+          #0b6b5a 100%
+        );
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+        position: relative;
+        overflow-x: hidden;
+      }
+      /* Decorative blobs */
+      body::before,
+      body::after {
+        content: "";
+        position: fixed;
+        border-radius: 50%;
+        z-index: 0;
+        pointer-events: none;
+      }
+      body::before {
+        width: 600px;
+        height: 600px;
+        left: -200px;
+        bottom: -300px;
+        background: radial-gradient(
+          circle,
+          rgba(18, 196, 111, 0.55),
+          transparent 70%
+        );
+      }
+      body::after {
+        width: 700px;
+        height: 700px;
+        right: -250px;
+        top: -300px;
+        background: radial-gradient(
+          circle,
+          rgba(46, 230, 166, 0.5),
+          transparent 70%
+        );
+      }
+
+      .wrapper {
+        position: relative;
+        z-index: 2;
+        width: 100%;
+        max-width: 1280px;
+      }
+
+      /* ---------- Left panel ---------- */
+      .brand-logo {
+        font-size: 4.2rem;
+        color: #2ee6a6;
+        line-height: 1;
+        position: relative;
+        display: inline-block;
+      }
+      .brand-logo .coin {
+        position: absolute;
+        right: -14px;
+        bottom: -6px;
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        background: #ffc933;
+        color: #a86a00;
+        font-size: 0.95rem;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 2px solid #fff3b0;
+      }
+      .brand-name {
+        font-size: 3rem;
+        font-weight: 700;
+        color: #fff;
+        line-height: 1;
+      }
+      .brand-name span {
+        color: #2ee6a6;
+      }
+      .brand-tag {
+        color: #e8f0ff;
+        font-size: 1.15rem;
+      }
+
+      .headline {
+        font-size: 3.1rem;
+        font-weight: 800;
+        color: #fff;
+        line-height: 1.1;
+        margin-top: 36px;
+      }
+      .headline span {
+        color: var(--green-light);
+      }
+      .sub {
+        color: #e8f0ff;
+        font-size: 1.15rem;
+        max-width: 420px;
+        margin: 18px 0 26px;
+      }
+
+      .feat {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        margin-bottom: 14px;
+        color: #fff;
+        font-weight: 500;
+      }
+      .feat .ic {
+        width: 64px;
+        height: 64px;
+        border-radius: 50%;
+        background: rgba(18, 140, 100, 0.85);
+        border: 2px solid rgba(46, 230, 166, 0.5);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #fff;
+        font-size: 1.8rem;
+        flex-shrink: 0;
+      }
+
+      .art {
+        position: relative;
+        height: 480px;
+      }
+      .art .girl {
+        position: absolute;
+        right: 20px;
+        bottom: 0;
+        font-size: 18rem;
+        color: #0f9d6e;
+        line-height: 1;
+        filter: drop-shadow(0 12px 20px rgba(0, 0, 0, 0.35));
+      }
+      .art .chart-card {
+        position: absolute;
+        top: 10px;
+        left: 30px;
+        width: 160px;
+        height: 110px;
+        border-radius: 16px;
+        background: linear-gradient(160deg, #dff0ff, #b8dcff);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #1fbf75;
+        font-size: 4rem;
+        box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3);
+      }
+      .art .coin-bubble {
+        position: absolute;
+        top: 150px;
+        left: 120px;
+        width: 96px;
+        height: 96px;
+        border-radius: 50%;
+        background: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+      }
+      .art .coin-bubble span {
+        width: 72px;
+        height: 72px;
+        border-radius: 50%;
+        background: #ffc933;
+        color: #8a5a00;
+        font-size: 2.2rem;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 3px solid #ffe27a;
+      }
+      .art .laptop {
+        position: absolute;
+        bottom: 20px;
+        left: 0;
+        font-size: 8rem;
+        color: #2b3a67;
+      }
+      .art .coins-stack {
+        position: absolute;
+        bottom: 10px;
+        right: 0;
+        font-size: 4rem;
+        color: #ffc933;
+      }
+      .art .plant {
+        position: absolute;
+        bottom: 90px;
+        right: -10px;
+        font-size: 5rem;
+        color: #1fa85a;
+      }
+
+      .safe-box {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        max-width: 440px;
+        margin-top: 10px;
+        background: rgba(18, 140, 100, 0.35);
+        border: 1px solid rgba(46, 230, 166, 0.45);
+        border-radius: 18px;
+        padding: 16px 20px;
+        color: #fff;
+        backdrop-filter: blur(4px);
+      }
+      .safe-box i {
+        font-size: 3.4rem;
+        color: #2ee6a6;
+      }
+      .safe-box h5 {
+        font-weight: 700;
+        margin-bottom: 2px;
+      }
+      .safe-box p {
+        margin: 0;
+        font-size: 0.92rem;
+      }
+
+      /* ---------- Login card ---------- */
+      .login-card {
+        background: #fbfdff;
+        border-radius: 40px;
+        padding: 28px 40px 34px;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+        max-width: 560px;
+        margin-left: auto;
+      }
+      .top-link {
+        text-align: right;
+        font-size: 0.85rem;
+      }
+      .top-link a {
+        color: var(--green-dark);
+        font-weight: 700;
+        text-decoration: none;
+        font-size: 1rem;
+      }
+      .top-link a:hover {
+        text-decoration: underline;
+      }
+
+      .card-logo {
+        font-size: 3.4rem;
+        color: #1fbf75;
+        position: relative;
+        display: inline-block;
+        line-height: 1;
+      }
+      .card-logo .coin {
+        position: absolute;
+        right: -14px;
+        bottom: -4px;
+        width: 26px;
+        height: 26px;
+        border-radius: 50%;
+        background: #ffc933;
+        color: #a86a00;
+        font-size: 0.75rem;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .card-brand {
+        font-size: 2.6rem;
+        font-weight: 800;
+        color: var(--navy-dark);
+        line-height: 1;
+        margin-top: 6px;
+      }
+      .card-brand span {
+        color: var(--green);
+      }
+      .tag-line {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        justify-content: center;
+        margin-top: 4px;
+      }
+      .tag-line::before,
+      .tag-line::after {
+        content: "";
+        flex: 1;
+        height: 1px;
+        background: var(--border);
+      }
+      .tag-line span {
+        font-weight: 500;
+      }
+
+      .login-title {
+        font-weight: 800;
+        font-size: 2rem;
+        margin: 26px 0 4px;
+      }
+      .login-sub {
+        margin-bottom: 22px;
+      }
+
+      .field {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        border: 1.5px solid var(--border);
+        border-radius: 18px;
+        padding: 0 20px;
+        height: 66px;
+        background: #fff;
+        margin-bottom: 16px;
+        transition:
+          border-color 0.2s,
+          box-shadow 0.2s;
+      }
+      .field:focus-within {
+        border-color: var(--green);
+        box-shadow: 0 0 0 4px rgba(18, 196, 111, 0.15);
+      }
+      .field > i {
+        font-size: 1.6rem;
+        color: var(--navy);
+      }
+      .field input {
+        border: 0;
+        outline: 0;
+        flex: 1;
+        font-size: 1.1rem;
+        background: transparent;
+        color: var(--navy);
+      }
+      .field input::placeholder {
+        color: #5a6788;
+      }
+      .field .toggle-pw {
+        cursor: pointer;
+        background: none;
+        border: 0;
+        padding: 0;
+      }
+
+      .form-check-input:checked {
+        background-color: var(--green);
+        border-color: var(--green);
+      }
+      .form-check-input {
+        width: 1.4em;
+        height: 1.4em;
+        border-radius: 6px;
+      }
+      .forgot {
+        color: var(--green-dark);
+        font-weight: 600;
+        text-decoration: none;
+      }
+      .forgot:hover {
+        text-decoration: underline;
+      }
+
+      .btn-login {
+        width: 100%;
+        height: 66px;
+        border: 0;
+        border-radius: 40px;
+        color: #fff;
+        font-size: 1.5rem;
+        font-weight: 600;
+        background: linear-gradient(90deg, #12c46f, #0a8f63);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 14px;
+        box-shadow: 0 8px 18px rgba(18, 196, 111, 0.35);
+        transition:
+          transform 0.15s,
+          box-shadow 0.15s;
+      }
+      .btn-login:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 12px 22px rgba(18, 196, 111, 0.45);
+        color: #fff;
+      }
+
+      .or-line {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        margin: 18px 0;
+      }
+      .or-line::before,
+      .or-line::after {
+        content: "";
+        flex: 1;
+        height: 1px;
+        background: var(--border);
+      }
+
+      .btn-social {
+        width: 100%;
+        height: 56px;
+        border: 1.5px solid var(--border);
+        background: #fff;
+        border-radius: 30px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 16px;
+        font-size: 1.1rem;
+        font-weight: 600;
+        color: var(--navy-dark);
+        margin-bottom: 8px;
+        transition: background 0.2s;
+      }
+      .btn-social:hover {
+        background: #f1f6ff;
+      }
+      .btn-social i {
+        font-size: 1.7rem;
+      }
+      .bi-google {
+        background: conic-gradient(
+          from -45deg,
+          #ea4335 0 25%,
+          #4285f4 25% 50%,
+          #34a853 50% 75%,
+          #fbbc05 75% 100%
+        );
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+      .bi-facebook {
+        color: #1877f2;
+      }
+
+      .create {
+        text-align: center;
+        margin-top: 16px;
+      }
+      .create a {
+        color: var(--green-dark);
+        font-weight: 700;
+        text-decoration: none;
+        margin-left: 8px;
+      }
+      .create a:hover {
+        text-decoration: underline;
+      }
+
+      @media (max-width: 991px) {
+        body {
+          padding: 14px;
+        }
+        .left-panel {
+          display: none;
+        }
+        .login-card {
+          margin: 0 auto;
+          padding: 24px 22px;
+          border-radius: 28px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrapper">
+      <div class="row align-items-center g-4">
+        <!-- LEFT PANEL -->
+        <div class="col-lg-6 left-panel">
+          <div class="d-flex align-items-center gap-3">
+            <span class="brand-logo"
+              ><i class="bi bi-graph-up-arrow"></i
+              ><span class="coin">₹</span></span
+            >
+            <div>
+              <div class="brand-name">Money<span>Mate</span></div>
+              <div class="brand-tag">Track Smart, Save More.</div>
+            </div>
+          </div>
+
+          <h1 class="headline">
+            Take Control<br />of Your <span>Finances</span>
+          </h1>
+          <p class="sub">
+            Track expenses, set budgets, and achieve your financial goals with
+            MoneyMate.
+          </p>
+
+          <div class="row">
+            <div class="col-7">
+              <div class="feat">
+                <div class="ic"><i class="bi bi-bar-chart-line-fill"></i></div>
+                <div>Track Expenses<br />Easily</div>
+              </div>
+              <div class="feat">
+                <div class="ic"><i class="bi bi-shield-check"></i></div>
+                <div>Secure &amp; Private</div>
+              </div>
+              <div class="feat">
+                <div class="ic"><i class="bi bi-bullseye"></i></div>
+                <div>Reach Your Goals</div>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="art d-none d-xl-block"
+            style="
+              position: absolute;
+              left: 50%;
+              top: 250px;
+              width: 520px;
+              margin-left: -170px;
+              pointer-events: none;
+              height: 420px;
+            "
+          >
+            <div class="chart-card"><i class="bi bi-graph-up-arrow"></i></div>
+            <div class="coin-bubble"><span>₹</span></div>
+            <i class="bi bi-person-circle girl" style="font-size: 15rem"></i>
+            <i class="bi bi-laptop laptop" style="font-size: 7rem"></i>
+            <i class="bi bi-flower1 plant" style="font-size: 4rem"></i>
+            <i class="bi bi-coin coins-stack"></i>
+          </div>
+
+          <div class="safe-box">
+            <i class="bi bi-shield-lock-fill"></i>
+            <div>
+              <h5>Your Data is Safe With Us</h5>
+              <p>
+                We use top-notch security to keep your information protected.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT PANEL: LOGIN CARD -->
+        <div class="col-lg-6">
+          <div class="login-card">
+            <div class="top-link">
+              Don't have an account?
+              <a href="#">Sign Up <i class="bi bi-arrow-right"></i></a>
+            </div>
+
+            <div class="text-center mt-3">
+              <span class="card-logo"
+                ><i class="bi bi-graph-up-arrow"></i
+                ><span class="coin">₹</span></span
+              >
+              <div class="card-brand">Money<span>Mate</span></div>
+              <div class="tag-line"><span>Track Smart, Save More.</span></div>
+            </div>
+
+            <div class="text-center">
+              <h2 class="login-title">Login to Your Account</h2>
+              <p class="login-sub">Welcome back! Please login to continue.</p>
+            </div>
+
+            <form id="loginForm" novalidate>
+              <label class="field">
+                <i class="bi bi-envelope"></i>
+                <input
+                  type="text"
+                  id="user"
+                  placeholder="Email Address or Mobile Number"
+                  autocomplete="username"
+                  required
+                />
+              </label>
+
+              <label class="field">
+                <i class="bi bi-lock"></i>
+                <input
+                  type="password"
+                  id="pw"
+                  placeholder="Enter Password"
+                  autocomplete="current-password"
+                  required
+                />
+                <button
+                  type="button"
+                  class="toggle-pw"
+                  id="togglePw"
+                  aria-label="Show or hide password"
+                >
+                  <i
+                    class="bi bi-eye-slash"
+                    id="eyeIcon"
+                    style="font-size: 1.5rem"
+                  ></i>
+                </button>
+              </label>
+
+              <div
+                class="d-flex justify-content-between align-items-center mb-3"
+              >
+                <div
+                  class="form-check d-flex align-items-center gap-2 m-0 ps-0"
+                >
+                  <input
+                    class="form-check-input m-0"
+                    type="checkbox"
+                    id="remember"
+                    checked
+                  />
+                  <label class="form-check-label" for="remember"
+                    >Remember Me</label
+                  >
+                </div>
+                <a href="#" class="forgot">Forgot Password?</a>
+              </div>
+
+              <button type="submit" class="btn btn-login">
+                <i class="bi bi-box-arrow-in-right"></i> Login
+              </button>
+            </form>
+
+            <div class="or-line"><span>or</span></div>
+
+            <button class="btn-social" type="button">
+              <i class="bi bi-google"></i> Continue with Google
+            </button>
+            <button class="btn-social" type="button">
+              <i class="bi bi-facebook"></i> Continue with Facebook
+            </button>
+
+            <div class="create">
+              New to MoneyMate?
+              <a href="#">Create Account <i class="bi bi-arrow-right"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      // Show / hide password
+      const pw = document.getElementById("pw");
+      const eye = document.getElementById("eyeIcon");
+      document.getElementById("togglePw").addEventListener("click", () => {
+        const show = pw.type === "password";
+        pw.type = show ? "text" : "password";
+        eye.className = show ? "bi bi-eye" : "bi bi-eye-slash";
+      });
+
+      // Demo submit handler
+      document.getElementById("loginForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const user = document.getElementById("user").value.trim();
+        if (!user || !pw.value) {
+          alert("Please enter your email/mobile number and password.");
+          return;
+        }
+        alert("Login successful (demo).");
+      });
+    </script>
+  </body>
+</html>
